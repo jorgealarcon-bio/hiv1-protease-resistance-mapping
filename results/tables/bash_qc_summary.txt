@@ -1,0 +1,43 @@
+=== Linux/Bash Clinical Genomics QC Report (Stanford HIVdb PI_DataSet) ===
+Input TSV: /c/Bioinfo/projects/hiv1-protease-resistance-mapping/data/raw/PI_DataSet.txt
+Total clinical isolates: 2171 | Columns: 109
+
+--- Phenotype Availability Across 8 FDA-Approved Protease Inhibitors ---
+Drug  	N_Valid 	HighRes(>=10x)	Susc(<3x)     
+FPV   	2052    	566           	1168          
+ATV   	1505    	604           	709           
+IDV   	2098    	747           	1048          
+LPV   	1807    	781           	866           
+NFV   	2133    	960           	912           
+SQV   	2084    	652           	1187          
+TPV   	1226    	120           	921           
+DRV   	993     	198           	688           
+
+--- Darunavir (DRV) Stratified Cohorts ---
+DRV High-Resistance (>= 10x fold-change): 198 isolates -> /c/Bioinfo/projects/hiv1-protease-resistance-mapping/data/processed/drv_resistant_isolates.tsv
+DRV Susceptible     (<   3x fold-change): 688 isolates -> /c/Bioinfo/projects/hiv1-protease-resistance-mapping/data/processed/drv_susceptible_isolates.tsv
+
+--- Top Substitutions in DRV-Resistant Isolates (Unix cut|grep|sort|uniq) ---
+Codon P84 (active site):
+    121 V
+Codon P82 (active site):
+     53 A
+     13 I
+     11 T
+      8 L
+      7 C
+Codon P54 (flap region):
+     63 V
+     56 L
+     41 M
+      3 T
+      2 S
+
+--- PDB 2IEN Structural Quick Audit (grep + cut + awk) ---
+Protein chains present: A B 
+Non-water HETATM atom counts:
+     76 017
+     12 GOL
+      8 ACY
+      2 CL
+      1 NA
